@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine 💖</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(#ffd6e8, #ffeef5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+}
+
+/* Card */
+.card {
+  position: relative;
+  z-index: 2;
+  background: #fff0f5;
+  padding: 40px;
+  border-radius: 25px;
+  text-align: center;
+  width: 360px;
+  box-shadow: 0 0 25px pink;
+  animation: pop 1s ease;
+}
+
+@keyframes pop {
+  0% { transform: scale(0.7); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+h1 {
+  color: #c94b6a;
+}
+
+/* First page image animation */
+.pop-img {
+  width: 120px;
+  margin: 15px auto;
+  animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* Buttons */
+.buttons {
+  position: relative;
+  height: 60px;
+}
+
+button {
+  padding: 10px 20px;
+  font-size: 16px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+}
+
+.yes {
+  background: #ff5c8a;
+  color: white;
+}
+
+.no {
+  background: #ccc;
+  position: absolute;
+}
+
+/* Final screen */
+#final {
+  display: none;
+}
+
+.kiss-img {
+  width: 160px;
+  margin-top: 15px;
+  animation: kiss 1.2s infinite;
+}
+
+@keyframes kiss {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+/* Floating emoji hearts */
+.heart {
+  position: absolute;
+  bottom: -40px;
+  font-size: 30px;
+  animation: float 3s linear forwards;
+  pointer-events: none;
+  z-index: 5;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-110vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio id="bgMusic" src="music.mp3" loop></audio>
+
+<div class="card">
+
+  <!-- FIRST SCREEN -->
+  <div id="question">
+    <h1>Will you be my Valentine? 💘</h1>
+
+    <img src="pic.png" class="pop-img" alt="Cute Heart">
+
+    <div class="buttons">
+      <button class="yes" onclick="sayYes()">Yes</button>
+      <button class="no" id="noBtn">No</button>
+    </div>
+  </div>
+
+  <!-- FINAL SCREEN -->
+  <div id="final">
+    <h1>Ab ye mere liye bana ke do ❤️</h1>
+    <img src="PIC3.png" class="kiss-img" alt="Cute Kiss">
+  </div>
+
+</div>
+
+<script>
+/* No button escape */
+const noBtn = document.getElementById("noBtn");
+noBtn.addEventListener("mouseover", () => {
+  noBtn.style.left = Math.random() * 220 + "px";
+  noBtn.style.top = Math.random() * 30 + "px";
+});
+
+/* YES action */
+function sayYes() {
+  document.getElementById("question").style.display = "none";
+  document.getElementById("final").style.display = "block";
+  startHearts();
+
+  // Play music with volume and error handling
+  const music = document.getElementById("bgMusic");
+  music.volume = 1; // set volume (0.0 to 1.0)
+  music.play().catch(error => {
+    console.log("Music could not play automatically. User interaction is required:", error);
+  });
+}
+
+/* Floating heart EMOJIS */
+function startHearts() {
+  const hearts = ["❤️", "💖", "💕", "💘"];
+
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerText = hearts[Math.floor(Math.random() * hearts.length)];
+    heart.style.left = Math.random() * 100 + "vw";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+      heart.remove();
+    }, 3000);
+  }, 400);
+}
+</script>
+
+</body>
+</html>
